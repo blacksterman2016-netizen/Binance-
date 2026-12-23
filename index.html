@@ -1,105 +1,54 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Binance Login</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background-color: #1e1e2f; /* Binance's dark background */
-      color: #ffffff;
-      padding: 20px;
-    }
-
-    .container {
-      max-width: 400px;
-      margin: 0 auto;
-      background-color: #2c2c3e; /* Slightly lighter dark */
-      padding: 30px;
-      border-radius: 10px;
-      box-shadow: 0 0 15px #000000;
-    }
-
-    .logo {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .logo img {
-      width: 120px;
-      height: auto;
-    }
-
-    .login-title {
-      text-align: center;
-      font-size: 20px;
-      font-weight: bold;
-      margin-bottom: 20px;
-      color: #007bff; /* Binance's blue */
-    }
-
-    input[type="text"],
-    input[type="password"] {
-      width: 100%;
-      padding: 12px;
-      margin: 10px 0;
-      border: 1px solid #444;
-      border-radius: 5px;
-      background-color: #3c3c4e;
-      color: #ffffff;
-      font-size: 14px;
-    }
-
-    button {
-      width: 100%;
-      padding: 12px;
-      background-color: #007bff; /* Binance's blue */
-      color: #ffffff;
-      border: none;
-      border-radius: 5px;
-      font-size: 16px;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-    }
-
-    button:hover {
-      background-color: #0056b3; /* Darker blue on hover */
-    }
-
-    .footer {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 12px;
-      color: #aaaaaa;
-    }
-
-    .footer a {
-      color: #007bff;
-      text-decoration: none;
-    }
-
-    .footer a:hover {
-      text-decoration: underline;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in | Binance</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--card:#111;--text:#f5f5f5;--muted:#a3a3a3;--line:#333;--accent:#ffd60a;--on:#000;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.5 Sora,system-ui,sans-serif;display:flex;flex-direction:column}
+header{padding:20px 28px;font-weight:600;font-size:20px}
+main{flex:1;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:center;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px;width:min(100%,400px)}
+h1{margin:0 0 20px;font-size:28px}
+label{display:block;margin:14px 0 6px;font-size:14px}
+input,button{width:100%;padding:12px;font:inherit;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text)}
+button{cursor:pointer}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600;margin-top:18px}
+.alt{margin-top:10px}
+a{color:var(--accent);font-size:14px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.or{text-align:center;color:var(--muted);margin:16px 0 6px;font-size:14px}
+#msg{min-height:1.5em;margin:12px 0 0;font-size:14px}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="logo">
-      <img src="https://www.binance.com/images/binance-logo.png" alt="Binance Logo">
-    </div>
-    <div class="login-title">
-      Binance Login
-    </div>
-    <form action="https://your-email-or-server.com" method="POST">
-      <input type="text" name="username" placeholder="Email or Username" required>
-      <input type="password" name="password" placeholder="Password" required>
-      <button type="submit">Sign In</button>
+<header>Binance</header>
+<main>
+  <section class="card">
+    <h1>Log in</h1>
+    <form id="f">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <a href="#">Forgot password?</a>
+      <button class="primary">Continue with email</button>
+      <p id="msg" role="status"></p>
     </form>
-    <div class="footer">
-      <p>Don't have an account? <a href="#">Sign Up</a></p>
-    </div>
-  </div>
+    <div class="or">or</div>
+    <button class="alt" type="button">Continue with Google</button>
+    <button class="alt" type="button">Continue with Apple</button>
+    <p>New to Binance? <a href="#">Create an account</a></p>
+  </section>
+</main>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('msg').textContent='Demo only: connect this form to your login server.';
+});
+</script>
 </body>
 </html>
